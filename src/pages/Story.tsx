@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Reveal } from '../components/animation/Reveal'
 import { ease } from '../components/animation/motion-config'
+import { HighlightedText } from '../components/typography/Highlight'
 import { PageFrame } from '../components/layout/PageFrame'
 import { Eyebrow } from '../components/typography/Eyebrow'
 import { Heading } from '../components/typography/Heading'
@@ -40,6 +41,24 @@ export default function Story() {
           ))}
         </p>
       </blockquote>
+
+      <Reveal inView className="col-span-full mt-10 md:col-span-9 md:col-start-3 md:mt-14 lg:col-span-7 lg:col-start-5">
+        <article className="bg-lavender border-sand border p-6 md:p-12">
+          <div aria-hidden="true" className="bg-yellow mb-8 h-1 w-12" />
+          <p className="font-display text-display-md text-violet">{storyContent.letter.salutation}</p>
+          <p className="font-display text-display-lg text-violet mt-6 text-balance font-medium max-[360px]:text-[2rem]">
+            {storyContent.letter.messageLines.map((line, i) => (
+              <Fragment key={line}>
+                <span className="md:block">
+                  <HighlightedText text={line} phrase={storyContent.letter.messageHighlight} />
+                </span>
+                {i < storyContent.letter.messageLines.length - 1 ? ' ' : null}
+              </Fragment>
+            ))}
+          </p>
+          <p className="font-display text-display-md text-violet mt-8 text-right italic">{storyContent.letter.signature}</p>
+        </article>
+      </Reveal>
 
       <Reveal
         delay={0.2}

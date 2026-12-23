@@ -13,7 +13,7 @@ export interface MusicContextValue {
   /** 0 sampai 1. */
   volume: number
   toggle: () => void
-  /** Mulai memutar bila belum berbunyi. Hanya dipanggil dari klik pengguna (aturan autoplay browser). */
+  /** Mulai memutar bila belum berbunyi (dipanggil dari tombol di Cover). */
   start: () => void
   setVolume: (volume: number) => void
 }

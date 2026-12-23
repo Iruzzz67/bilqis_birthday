@@ -550,3 +550,11 @@ Sempit tetapi layak, dengan syarat keputusan di bagian 11 dijawab cepat. Phase t
 - Pertanyaan utama dipindah dari Story dan Letter ke slide terakhir (Finale) supaya jadi kejutan. Teks pertanyaan tidak diubah.
 - Musik mulai diputar saat tombol "Open Your Birthday Letter" di Cover diklik (klik pengguna, bukan autoplay otomatis; browser memblokir autoplay tanpa interaksi).
 - Kode diunggah ke GitHub: Iruzzz67/bilqis_birthday (repo publik).
+
+### Lanjutan 23 Des 2026 — urutan halaman, foto, autoplay (atas permintaan pengguna)
+
+- **Urutan halaman** kini: Cover, Greeting, Letter, Story, Wishes, Finale (Story dipindah ke urutan ke-4 supaya pertanyaan di slide akhir tetap jadi kejutan). Penomoran eyebrow disesuaikan (01 Greeting, 02 Letter, 03 Story, 04 Wishes, 05 Finale). Kalimat pengantar "Karena ini hari spesial kamu..." hanya di Letter (duplikat di Story dihapus).
+- **Foto Bilqis** dikembalikan ke halaman Greeting (kolom kanan, di atas ucapan); dihapus dari Finale. Tafsiran: "slide 1" = Greeting yang berlabel "01"; bila yang dimaksud Cover, ubah.
+- **Lagu langsung diputar**: dicoba saat situs dibuka; browser umumnya memblokirnya, jadi lagu mulai pada klik/tombol pertama di halaman mana pun (sekali saja; jeda manual tidak dibatalkan). Tombol Cover tetap memulai lagu. Ini menyimpang dari "tanpa autoplay" di master prompt; keputusan pengguna.
+- **Insiden deploy**: satu deployment salah daftar file (Greeting kosong, content tak terkirim) dan satu lagi gagal build karena salinan inline salah ketik; keduanya tidak menggantikan versi aktif atau segera diganti. Versi aktif sekarang diverifikasi: SHA-1 seluruh 38 file di Vercel identik dengan file lokal.
+- **Belum diverifikasi**: autoplay di HP sungguhan (iOS Safari/Android), pemutaran file lagu dari host Blob, foto termuat dari Blob di situs yang tayang.

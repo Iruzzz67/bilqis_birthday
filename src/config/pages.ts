@@ -27,18 +27,18 @@ export const pages: readonly PageConfig[] = [
     tone: 'ivory',
   },
   {
-    id: 'story',
-    path: '/story',
-    label: 'Story',
-    docTitle: `${c.storyContent.heading} — ${suffix}`,
-    tone: 'ivory',
-  },
-  {
     id: 'letter',
     path: '/letter',
     label: 'Letter',
     docTitle: `${c.letterContent.heading} — ${suffix}`,
     tone: 'lavender',
+  },
+  {
+    id: 'story',
+    path: '/story',
+    label: 'Story',
+    docTitle: `${c.storyContent.heading} — ${suffix}`,
+    tone: 'ivory',
   },
   {
     id: 'wishes',

@@ -1,7 +1,7 @@
 /**
  * SATU-SATUNYA tempat teks personal.
  * Sumber: MASTER_PROMPT_BILQIS.md bagian 2 dan 4, ditambah keputusan pengguna 20 Des 2026
- * (nama pengirim "fairuzzz", teks "Music unavailable"; lagu diganti 22 Des 2026; kalimat pengantar ditambah dan pertanyaan utama dipindah ke slide akhir 23 Des 2026).
+ * (nama pengirim "fairuzzz", teks "Music unavailable"; lagu diganti 22 Des 2026; kalimat pengantar ditambah dan pertanyaan utama dipindah ke Story dalam kartu surat 23 Des 2026).
  *
  * Aturan:
  * - Jangan menambah kenangan, cerita, durasi, atau janji.
@@ -46,7 +46,7 @@ export const birthdayContent = {
       'Semoga hari-hari kamu selalu dipenuhi kebahagiaan, kesehatan, dan hal-hal yang membuat kamu tersenyum.',
     ],
     closing: 'Enjoy your special day!',
-    // Foto atas permintaan pengguna (22 Des 2026), dihosting di Vercel Blob. Kosongkan src untuk menyembunyikan foto.
+    // Foto atas permintaan pengguna (22 Des 2026), dikembalikan ke slide 1 (Greeting) 23 Des 2026, dihosting di Vercel Blob. Kosongkan src untuk menyembunyikan foto.
     photo: {
       src: 'https://8wr3fey275ad3enm.public.blob.vercel-storage.com/bilqis-portrait.webp',
       width: 960,
@@ -55,21 +55,33 @@ export const birthdayContent = {
     },
   },
 
-  // PAGE 03 — THE STORY
+  // PAGE 04 — THE STORY (urutan ke-4 sejak 23 Des 2026; sebelumnya ke-3)
   storyContent: {
-    eyebrow: '02 / SOMETHING I WANT TO SAY',
+    eyebrow: '03 / SOMETHING I WANT TO SAY',
     heading: "There's Something on My Mind.",
     headingLines: ["There's Something", 'on My Mind.'],
     intro: [
-      'Karena ini hari spesial kamu, aku punya sesuatu yang menurutku spesial.',
       'Ada satu hal yang ingin aku tanyakan secara langsung.',
     ],
+    // Pertanyaan utama kini ada di Story, di dalam kartu surat (permintaan pengguna 23 Des 2026). Teksnya tidak diubah.
+    // Dipecah per baris HANYA untuk tata letak. Digabung dengan spasi, hasilnya harus sama dengan mainMessage.
+    letter: {
+      salutation: 'Untuk Bilqis,',
+      messageLines: [
+        'Kamu pasti tahu',
+        'kalau aku suka kamu,',
+        'tapi kamu mau nggak',
+        'kalau jadi pacar aku?',
+      ],
+      messageHighlight: 'mau nggak', // frasa yang disorot kuning (keputusan pengguna: "boleh")
+      signature: 'fairuzzz',
+    },
     supportingText: 'Aku cuma ingin menyampaikan apa yang selama ini ingin aku katakan.',
   },
 
-  // PAGE 04 — A LITTLE LETTER
+  // PAGE 03 — A LITTLE LETTER (urutan ke-3 sejak 23 Des 2026)
   letterContent: {
-    eyebrow: '03 / A LETTER FOR YOU',
+    eyebrow: '02 / A LETTER FOR YOU',
     heading: 'A Note, Just for You.',
     headingLines: ['A Note,', 'Just for You.'],
     salutation: 'Untuk Bilqis,',
@@ -107,15 +119,6 @@ export const birthdayContent = {
     heading: 'Once Again, Happy Birthday.',
     headingLines: ['Once Again,', 'Happy Birthday.'],
     recipient: 'For Bilqis Aini Ibrahim.',
-    // Pertanyaan utama dipindah ke slide akhir atas permintaan pengguna (23 Des 2026) supaya jadi kejutan.
-    // Dipecah per baris HANYA untuk tata letak. Digabung dengan spasi, hasilnya harus sama dengan mainMessage.
-    messageLines: [
-      'Kamu pasti tahu',
-      'kalau aku suka kamu,',
-      'tapi kamu mau nggak',
-      'kalau jadi pacar aku?',
-    ],
-    messageHighlight: 'mau nggak', // frasa yang disorot kuning (keputusan pengguna: "boleh")
     signOff: 'Happy Birthday, Bilqis.',
     footerLine: 'Made with sincerity, just for you.',
     button: 'Read It Again',
@@ -141,11 +144,11 @@ export const birthdayContent = {
  * Penjaga teks terkunci (hanya saat development): pecahan baris tidak boleh mengubah kata-kata pesan utama.
  */
 if (import.meta.env.DEV) {
-  const joined = birthdayContent.finaleContent.messageLines.join(' ')
+  const joined = birthdayContent.storyContent.letter.messageLines.join(' ')
   if (joined !== mainMessage) {
     console.error('[birthday-content] messageLines tidak sama dengan mainMessage:', joined)
   }
-  if (!mainMessage.includes(birthdayContent.finaleContent.messageHighlight)) {
+  if (!mainMessage.includes(birthdayContent.storyContent.letter.messageHighlight)) {
     console.error('[birthday-content] messageHighlight tidak ditemukan di mainMessage')
   }
 

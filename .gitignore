@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Berkas lagu tidak disimpan di repo (dihosting di Vercel Blob)
+public/audio/

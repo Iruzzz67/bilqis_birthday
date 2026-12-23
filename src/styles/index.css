@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* Font self-hosted (subset Latin, hanya bobot yang dipakai). */
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    -webkit-text-size-adjust: 100%;
+    /* Bar player + navigasi menempel di dasar layar (~125px). Tanpa ini, elemen yang menerima fokus
+       keyboard bisa berhenti di balik bar (WCAG 2.4.11 Focus Not Obscured). */
+    scroll-padding-bottom: 8.5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-yellow);
+    color: var(--color-violet);
+  }
+
+  /* Cincin fokus: violet di atas latar terang, kuning di atas latar violet. */
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+
+  .on-violet :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+
+  /* Heading menerima fokus programatik setelah pergantian halaman; jangan tampilkan cincin. */
+  h1[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Grid halaman: 4 kolom (mobile), 8 (tablet), 12 (desktop), maks. 1280px. */
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--page-gutter);
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  @media (min-width: 768px) {
+    .page-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
